@@ -12,15 +12,15 @@ test("init imports an existing rules file and sync preserves unmanaged content",
     const initialized = initializeProject(root, "agents");
     assert.equal(initialized.importedFrom, "AGENTS.md");
 
-    const firstPlan = planSync(root, ["claude", "agents"]);
+    const firstPlan = planSync(root, ["claude", "agents", "cursor"]);
     assert.equal(firstPlan.every((write) => write.changed), true);
-    assert.equal(applySync(root, firstPlan), 2);
+    assert.equal(applySync(root, firstPlan), 3);
 
     const agents = readFileSync(path.join(root, "AGENTS.md"), "utf8");
     assert.match(agents, /# Local notes/);
     assert.match(agents, /<!-- agentrules:start -->/);
 
-    const secondPlan = planSync(root, ["claude", "agents"]);
+    const secondPlan = planSync(root, ["claude", "agents", "cursor"]);
     assert.equal(secondPlan.every((write) => !write.changed), true);
     assert.deepEqual(checkProject(root).issues, []);
   } finally {

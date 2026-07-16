@@ -34,6 +34,10 @@ test("CLI completes init, diff, sync, and check end to end", () => {
     assert.equal(sync.status, 0, sync.stderr);
     assert.match(sync.stdout, /Synchronized 6 target file/);
 
+    const secondSync = execute(root, "sync");
+    assert.equal(secondSync.status, 0, secondSync.stderr);
+    assert.match(secondSync.stdout, /already in sync/);
+
     const check = execute(root, "check", "--strict");
     assert.equal(check.status, 0, check.stdout + check.stderr);
     assert.match(check.stdout, /No issues found/);

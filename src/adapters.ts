@@ -90,7 +90,13 @@ export function mergeManagedBlock(existing: string, rendered: string): string {
   if (start !== -1 && end !== -1 && end >= start) {
     const prefix = existing.slice(0, start).trimEnd();
     const suffix = existing.slice(end + MANAGED_END.length).trimStart();
-    return [prefix, rendered, suffix].filter(Boolean).join("\n\n").trimEnd() + "\n";
+    const renderedEnd = rendered.startsWith("---\n")
+      ? rendered.indexOf("\n---\n", 4)
+      : -1;
+    const replacement = prefix.startsWith("---\n") && renderedEnd !== -1
+      ? rendered.slice(renderedEnd + 5).trimStart()
+      : rendered;
+    return [prefix, replacement, suffix].filter(Boolean).join("\n\n").trimEnd() + "\n";
   }
 
   const unmanaged = existing.trim();
