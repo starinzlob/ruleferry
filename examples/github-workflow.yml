@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx --yes agentrules check --format github --strict
+      - run: npx --yes github:starinzlob/agentrules check --format github --strict

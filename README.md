@@ -7,16 +7,16 @@ AgentRules keeps a canonical `.agentrules/rules.md`, audits instruction files fo
 ## Quick start
 
 ```bash
-npx agentrules init
-npx agentrules check
-npx agentrules diff
-npx agentrules sync
+npx --yes github:starinzlob/agentrules init
+npx --yes github:starinzlob/agentrules check
+npx --yes github:starinzlob/agentrules diff
+npx --yes github:starinzlob/agentrules sync
 ```
 
 `init` imports the largest existing instruction file, preferring the adapter selected with `--from`. It never overwrites an existing AgentRules setup.
 
 ```bash
-npx agentrules init --from agents
+npx --yes github:starinzlob/agentrules init --from agents
 ```
 
 Review `.agentrules/rules.md`, preview the exact target files with `diff`, then run `sync`.
@@ -45,9 +45,9 @@ Configure enabled targets in `.agentrules.json`:
 ## Audit checks
 
 ```bash
-npx agentrules check --strict
-npx agentrules check --format json
-npx agentrules check --format github
+npx --yes github:starinzlob/agentrules check --strict
+npx --yes github:starinzlob/agentrules check --format json
+npx --yes github:starinzlob/agentrules check --format github
 ```
 
 The MVP detects:
@@ -74,7 +74,7 @@ AgentRules replaces only this block on subsequent runs. Use `--target cursor` to
 
 ## GitHub Actions
 
-Copy [`examples/github-workflow.yml`](examples/github-workflow.yml) into your repository after the npm package is published. `--format github` emits native workflow annotations.
+Copy [`examples/github-workflow.yml`](examples/github-workflow.yml) into your repository. The workflow installs AgentRules directly from this GitHub repository and `--format github` emits native annotations.
 
 ## Agent Skill
 
