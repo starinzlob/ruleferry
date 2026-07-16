@@ -2,12 +2,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { adapters, mergeManagedBlock, stripManagedBlock } from "./adapters.js";
 import { auditDocuments } from "./audit.js";
-import { adapterIds, type AdapterId, type AgentRulesConfig, type InstructionDocument, type PlannedWrite } from "./types.js";
+import { adapterIds, type AdapterId, type RuleFerryConfig, type InstructionDocument, type PlannedWrite } from "./types.js";
 
-export const CONFIG_FILE = ".agentrules.json";
-export const DEFAULT_SOURCE = ".agentrules/rules.md";
+export const CONFIG_FILE = ".ruleferry.json";
+export const DEFAULT_SOURCE = ".ruleferry/rules.md";
+export const LEGACY_CONFIG_FILE = ".agentrules.json";
+export const LEGACY_DEFAULT_SOURCE = ".agentrules/rules.md";
 
-export const defaultConfig: AgentRulesConfig = {
+export const defaultConfig: RuleFerryConfig = {
   version: 1,
   source: DEFAULT_SOURCE,
   targets: [...adapterIds],
@@ -17,10 +19,12 @@ function relative(root: string, absolute: string): string {
   return path.relative(root, absolute).split(path.sep).join("/");
 }
 
-export function loadConfig(root: string): AgentRulesConfig {
-  const configPath = path.join(root, CONFIG_FILE);
+export function loadConfig(root: string): RuleFerryConfig {
+  const currentConfigPath = path.join(root, CONFIG_FILE);
+  const legacyConfigPath = path.join(root, LEGACY_CONFIG_FILE);
+  const configPath = existsSync(currentConfigPath) ? currentConfigPath : legacyConfigPath;
   if (!existsSync(configPath)) return defaultConfig;
-  const parsed = JSON.parse(readFileSync(configPath, "utf8")) as Partial<AgentRulesConfig>;
+  const parsed = JSON.parse(readFileSync(configPath, "utf8")) as Partial<RuleFerryConfig>;
   const targets = (parsed.targets ?? defaultConfig.targets).filter(
     (target): target is AdapterId => adapterIds.includes(target as AdapterId),
   );
@@ -60,8 +64,10 @@ export function discoverDocuments(root: string, includeCanonical = true): Instru
 export function initializeProject(root: string, from?: AdapterId): { source: string; importedFrom?: string } {
   const configPath = path.join(root, CONFIG_FILE);
   const sourcePath = path.join(root, DEFAULT_SOURCE);
-  if (existsSync(configPath) || existsSync(sourcePath)) {
-    throw new Error("AgentRules is already initialized in this directory.");
+  const legacyConfigPath = path.join(root, LEGACY_CONFIG_FILE);
+  const legacySourcePath = path.join(root, LEGACY_DEFAULT_SOURCE);
+  if (existsSync(configPath) || existsSync(sourcePath) || existsSync(legacyConfigPath) || existsSync(legacySourcePath)) {
+    throw new Error("RuleFerry is already initialized in this directory.");
   }
 
   const candidates = discoverDocuments(root, false)
@@ -85,14 +91,17 @@ export function planSync(root: string, onlyTargets?: AdapterId[]): PlannedWrite[
   const config = loadConfig(root);
   const sourcePath = path.join(root, config.source);
   if (!existsSync(sourcePath)) {
-    throw new Error(`Canonical source not found: ${config.source}. Run \`agentrules init\`.`);
+    throw new Error(`Canonical source not found: ${config.source}. Run \`ruleferry init\`.`);
   }
   const source = readFileSync(sourcePath, "utf8").trim();
   const targets = onlyTargets?.length ? onlyTargets : config.targets;
 
   return targets.map((id) => {
     const adapter = adapters[id];
-    const relativePath = adapter.primaryPath;
+    const legacyPath = adapter.legacyPrimaryPaths?.find((candidate) => existsSync(path.join(root, candidate)));
+    const relativePath = existsSync(path.join(root, adapter.primaryPath)) || !legacyPath
+      ? adapter.primaryPath
+      : legacyPath;
     const absolutePath = path.join(root, relativePath);
     const before = existsSync(absolutePath) ? readFileSync(absolutePath, "utf8") : "";
     const rendered = adapter.render(source);

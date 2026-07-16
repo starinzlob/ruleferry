@@ -1,12 +1,18 @@
 {
-  "name": "agentrules",
+  "name": "ruleferry",
   "version": "0.1.0",
-  "description": "Audit and synchronize instruction files across coding agents.",
+  "description": "Safely audit and synchronize instruction files across coding agents.",
   "type": "module",
   "bin": {
-    "agentrules": "dist/src/cli.js"
+    "ruleferry": "dist/src/cli.js"
   },
   "exports": "./dist/src/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/starinzlob/ruleferry.git"
+  },
+  "homepage": "https://github.com/starinzlob/ruleferry#readme",
+  "bugs": "https://github.com/starinzlob/ruleferry/issues",
   "files": [
     "dist/src",
     "skills",
@@ -29,6 +35,8 @@
     "claude-code",
     "cursor",
     "copilot",
+    "agent-rules",
+    "rule-sync",
     "developer-tools"
   ],
   "license": "MIT",

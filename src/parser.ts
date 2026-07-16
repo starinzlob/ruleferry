@@ -46,7 +46,7 @@ export function extractRules(document: InstructionDocument): Rule[] {
       inFence = !inFence;
       return;
     }
-    if (inFence || trimmed.startsWith("<!-- agentrules:")) return;
+    if (inFence || /^<!-- (?:ruleferry|agentrules):/.test(trimmed)) return;
     if (!trimmed || trimmed.startsWith("#")) {
       flushParagraph();
       return;

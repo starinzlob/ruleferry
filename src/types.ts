@@ -9,11 +9,14 @@ export const adapterIds = [
 
 export type AdapterId = (typeof adapterIds)[number];
 
-export interface AgentRulesConfig {
+export interface RuleFerryConfig {
   version: 1;
   source: string;
   targets: AdapterId[];
 }
+
+/** @deprecated Use RuleFerryConfig. Kept for source compatibility with 0.1.0. */
+export type AgentRulesConfig = RuleFerryConfig;
 
 export interface InstructionDocument {
   adapter: AdapterId;

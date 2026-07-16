@@ -6,7 +6,7 @@ function marker(severity: "error" | "warning"): string {
 
 export function formatReport(report: CheckReport): string {
   const lines = [
-    `AgentRules checked ${report.documents} document(s) and ${report.rules} rule(s).`,
+    `RuleFerry checked ${report.documents} document(s) and ${report.rules} rule(s).`,
   ];
   if (report.issues.length === 0) {
     lines.push("✓ No issues found.");
@@ -25,7 +25,7 @@ export function formatReport(report: CheckReport): string {
 }
 
 export function formatGithub(report: CheckReport): string {
-  if (report.issues.length === 0) return "AgentRules found no issues.";
+  if (report.issues.length === 0) return "RuleFerry found no issues.";
   return report.issues.flatMap((issue) => {
     const level = issue.severity === "error" ? "error" : "warning";
     if (issue.locations.length === 0) return [`::${level}::${issue.message}`];

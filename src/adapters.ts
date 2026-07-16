@@ -2,13 +2,16 @@ import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import type { AdapterId } from "./types.js";
 
-export const MANAGED_START = "<!-- agentrules:start -->";
-export const MANAGED_END = "<!-- agentrules:end -->";
+export const MANAGED_START = "<!-- ruleferry:start -->";
+export const MANAGED_END = "<!-- ruleferry:end -->";
+export const LEGACY_MANAGED_START = "<!-- agentrules:start -->";
+export const LEGACY_MANAGED_END = "<!-- agentrules:end -->";
 
 export interface Adapter {
   id: AdapterId;
   label: string;
   primaryPath: string;
+  legacyPrimaryPaths?: string[];
   discover(root: string): string[];
   render(content: string): string;
 }
@@ -40,7 +43,8 @@ export const adapters: Record<AdapterId, Adapter> = {
   cursor: {
     id: "cursor",
     label: "Cursor",
-    primaryPath: ".cursor/rules/agentrules.mdc",
+    primaryPath: ".cursor/rules/ruleferry.mdc",
+    legacyPrimaryPaths: [".cursor/rules/agentrules.mdc"],
     discover(root) {
       const directory = path.join(root, ".cursor/rules");
       if (!existsSync(directory)) return [];
@@ -49,7 +53,7 @@ export const adapters: Record<AdapterId, Adapter> = {
         .map((entry) => path.join(directory, entry.name));
     },
     render(content) {
-      return `---\ndescription: Shared project rules managed by AgentRules\nalwaysApply: true\n---\n\n${renderMarkdown(content)}`;
+      return `---\ndescription: Shared project rules managed by RuleFerry\nalwaysApply: true\n---\n\n${renderMarkdown(content)}`;
     },
   },
   copilot: {
@@ -75,21 +79,32 @@ export const adapters: Record<AdapterId, Adapter> = {
   },
 };
 
-export function stripManagedBlock(content: string): string {
-  const start = content.indexOf(MANAGED_START);
-  const end = content.indexOf(MANAGED_END);
-  if (start === -1 || end === -1 || end < start) return content.trim();
+function managedRange(content: string): { start: number; end: number; endMarker: string } | undefined {
+  const pairs = [
+    [MANAGED_START, MANAGED_END],
+    [LEGACY_MANAGED_START, LEGACY_MANAGED_END],
+  ] as const;
+  const ranges = pairs.flatMap(([startMarker, endMarker]) => {
+    const start = content.indexOf(startMarker);
+    const end = content.indexOf(endMarker, start + startMarker.length);
+    return start !== -1 && end >= start ? [{ start, end, endMarker }] : [];
+  });
+  return ranges.sort((left, right) => left.start - right.start)[0];
+}
 
-  return `${content.slice(0, start)}${content.slice(end + MANAGED_END.length)}`.trim();
+export function stripManagedBlock(content: string): string {
+  const range = managedRange(content);
+  if (!range) return content.trim();
+
+  return `${content.slice(0, range.start)}${content.slice(range.end + range.endMarker.length)}`.trim();
 }
 
 export function mergeManagedBlock(existing: string, rendered: string): string {
-  const start = existing.indexOf(MANAGED_START);
-  const end = existing.indexOf(MANAGED_END);
+  const range = managedRange(existing);
 
-  if (start !== -1 && end !== -1 && end >= start) {
-    const prefix = existing.slice(0, start).trimEnd();
-    const suffix = existing.slice(end + MANAGED_END.length).trimStart();
+  if (range) {
+    const prefix = existing.slice(0, range.start).trimEnd();
+    const suffix = existing.slice(range.end + range.endMarker.length).trimStart();
     const renderedEnd = rendered.startsWith("---\n")
       ? rendered.indexOf("\n---\n", 4)
       : -1;

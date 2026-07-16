@@ -1,0 +1,4 @@
+interface:
+  display_name: "RuleFerry"
+  short_description: "Check and safely synchronize coding-agent rules"
+  default_prompt: "Use $ruleferry to audit and safely synchronize the agent rules in this repository."

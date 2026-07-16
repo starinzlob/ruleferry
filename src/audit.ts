@@ -47,7 +47,7 @@ export function auditDocuments(
     issues.push({
       kind: "missing-source",
       severity: "error",
-      message: "Canonical source is missing. Run `agentrules init` first.",
+      message: "Canonical source is missing. Run `ruleferry init` first.",
       locations: [],
     });
   }
