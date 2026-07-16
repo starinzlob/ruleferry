@@ -7,16 +7,16 @@ RuleFerry keeps a canonical `.ruleferry/rules.md`, audits instruction files for 
 ## Quick start
 
 ```bash
-npx --yes github:starinzlob/ruleferry init
-npx --yes github:starinzlob/ruleferry check
-npx --yes github:starinzlob/ruleferry diff
-npx --yes github:starinzlob/ruleferry sync
+npx --yes ruleferry init
+npx --yes ruleferry check
+npx --yes ruleferry diff
+npx --yes ruleferry sync
 ```
 
 `init` imports the largest existing instruction file, preferring the adapter selected with `--from`. It never overwrites an existing RuleFerry or legacy AgentRules setup.
 
 ```bash
-npx --yes github:starinzlob/ruleferry init --from agents
+npx --yes ruleferry init --from agents
 ```
 
 Review `.ruleferry/rules.md`, preview the exact target files with `diff`, then run `sync`.
@@ -45,9 +45,9 @@ Configure enabled targets in `.ruleferry.json`:
 ## Audit checks
 
 ```bash
-npx --yes github:starinzlob/ruleferry check --strict
-npx --yes github:starinzlob/ruleferry check --format json
-npx --yes github:starinzlob/ruleferry check --format github
+npx --yes ruleferry check --strict
+npx --yes ruleferry check --format json
+npx --yes ruleferry check --format github
 ```
 
 The MVP detects:

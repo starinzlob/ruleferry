@@ -13,6 +13,9 @@
   },
   "homepage": "https://github.com/starinzlob/ruleferry#readme",
   "bugs": "https://github.com/starinzlob/ruleferry/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist/src",
     "skills",

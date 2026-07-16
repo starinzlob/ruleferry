@@ -9,12 +9,12 @@ Use the repository CLI to inspect existing instructions, establish one canonical
 
 ## Workflow
 
-1. Run `npx --yes github:starinzlob/ruleferry check --root <project>` before changing files. Report errors and plausible conflicts with their locations.
-2. If the project is not initialized, run `npx --yes github:starinzlob/ruleferry init --root <project>`. Use `--from <adapter>` only when the user identifies the authoritative existing file.
+1. Run `npx --yes ruleferry check --root <project>` before changing files. Report errors and plausible conflicts with their locations.
+2. If the project is not initialized, run `npx --yes ruleferry init --root <project>`. Use `--from <adapter>` only when the user identifies the authoritative existing file.
 3. Review `.ruleferry/rules.md`. For a legacy AgentRules project, respect the source path declared in `.agentrules.json`. Keep only instructions that should apply across agents; leave platform-only instructions outside managed blocks.
-4. Run `npx --yes github:starinzlob/ruleferry diff --root <project>` and inspect every target before writing.
-5. Run `npx --yes github:starinzlob/ruleferry sync --root <project>` only when the preview preserves existing unmanaged content.
-6. Run `npx --yes github:starinzlob/ruleferry check --root <project>` again. Use `--strict` for CI or when warnings must block completion.
+4. Run `npx --yes ruleferry diff --root <project>` and inspect every target before writing.
+5. Run `npx --yes ruleferry sync --root <project>` only when the preview preserves existing unmanaged content.
+6. Run `npx --yes ruleferry check --root <project>` again. Use `--strict` for CI or when warnings must block completion.
 
 ## Commands
 
@@ -28,7 +28,7 @@ Limit `diff` or `sync` with a repeatable `--target agents|claude|cursor|copilot|
 ## Guardrails
 
 - Never copy secrets from one instruction file into the canonical source.
-- Use the GitHub-qualified command above until an official registry package is published; do not substitute an unrelated package name.
+- Use the official `ruleferry` npm package. Use a GitHub-qualified command only when intentionally testing an unreleased commit.
 - Treat conflict detection as a review signal; do not automatically rewrite semantics.
 - Preserve text outside managed blocks.
 - Show the diff before synchronizing a repository that already contains agent instructions.
