@@ -1,0 +1,39 @@
+{
+  "name": "agentrules",
+  "version": "0.1.0",
+  "description": "Audit and synchronize instruction files across coding agents.",
+  "type": "module",
+  "bin": {
+    "agentrules": "dist/src/cli.js"
+  },
+  "exports": "./dist/src/index.js",
+  "files": [
+    "dist/src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-agent",
+    "codex",
+    "claude-code",
+    "cursor",
+    "copilot",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
