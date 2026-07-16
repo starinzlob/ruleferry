@@ -1,25 +1,25 @@
-# AgentRules Bridge
+# RuleFerry
 
 One set of project rules, synchronized across Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI, and OpenCode.
 
-AgentRules keeps a canonical `.agentrules/rules.md`, audits instruction files for conflicts and sensitive data, and updates only clearly marked managed blocks. Existing hand-written platform-specific instructions stay intact.
+RuleFerry keeps a canonical `.ruleferry/rules.md`, audits instruction files for conflicts and sensitive data, and ferries shared rules into clearly marked managed blocks. Existing hand-written platform-specific instructions stay intact.
 
 ## Quick start
 
 ```bash
-npx --yes github:starinzlob/agentrules init
-npx --yes github:starinzlob/agentrules check
-npx --yes github:starinzlob/agentrules diff
-npx --yes github:starinzlob/agentrules sync
+npx --yes github:starinzlob/ruleferry init
+npx --yes github:starinzlob/ruleferry check
+npx --yes github:starinzlob/ruleferry diff
+npx --yes github:starinzlob/ruleferry sync
 ```
 
-`init` imports the largest existing instruction file, preferring the adapter selected with `--from`. It never overwrites an existing AgentRules setup.
+`init` imports the largest existing instruction file, preferring the adapter selected with `--from`. It never overwrites an existing RuleFerry or legacy AgentRules setup.
 
 ```bash
-npx --yes github:starinzlob/agentrules init --from agents
+npx --yes github:starinzlob/ruleferry init --from agents
 ```
 
-Review `.agentrules/rules.md`, preview the exact target files with `diff`, then run `sync`.
+Review `.ruleferry/rules.md`, preview the exact target files with `diff`, then run `sync`.
 
 ## Supported files
 
@@ -27,17 +27,17 @@ Review `.agentrules/rules.md`, preview the exact target files with `diff`, then 
 | --- | --- |
 | Codex | `AGENTS.md` |
 | Claude Code | `CLAUDE.md` |
-| Cursor | `.cursor/rules/agentrules.mdc` |
+| Cursor | `.cursor/rules/ruleferry.mdc` |
 | GitHub Copilot | `.github/copilot-instructions.md` |
 | Gemini CLI | `GEMINI.md` |
 | OpenCode | `.opencode/rules.md` |
 
-Configure enabled targets in `.agentrules.json`:
+Configure enabled targets in `.ruleferry.json`:
 
 ```json
 {
   "version": 1,
-  "source": ".agentrules/rules.md",
+  "source": ".ruleferry/rules.md",
   "targets": ["agents", "claude", "cursor", "copilot", "gemini", "opencode"]
 }
 ```
@@ -45,9 +45,9 @@ Configure enabled targets in `.agentrules.json`:
 ## Audit checks
 
 ```bash
-npx --yes github:starinzlob/agentrules check --strict
-npx --yes github:starinzlob/agentrules check --format json
-npx --yes github:starinzlob/agentrules check --format github
+npx --yes github:starinzlob/ruleferry check --strict
+npx --yes github:starinzlob/ruleferry check --format json
+npx --yes github:starinzlob/ruleferry check --format github
 ```
 
 The MVP detects:
@@ -65,20 +65,20 @@ Conflict detection is intentionally advisory. Review warnings instead of applyin
 Generated rules live between markers:
 
 ```md
-<!-- agentrules:start -->
+<!-- ruleferry:start -->
 Shared rules appear here.
-<!-- agentrules:end -->
+<!-- ruleferry:end -->
 ```
 
-AgentRules replaces only this block on subsequent runs. Use `--target cursor` to preview or synchronize a single adapter.
+RuleFerry replaces only this block on subsequent runs. Use `--target cursor` to preview or synchronize a single adapter. Projects created with AgentRules 0.1.0 remain readable; the next sync upgrades legacy markers while preserving unmanaged content.
 
 ## GitHub Actions
 
-Copy [`examples/github-workflow.yml`](examples/github-workflow.yml) into your repository. The workflow installs AgentRules directly from this GitHub repository and `--format github` emits native annotations.
+Copy [`examples/github-workflow.yml`](examples/github-workflow.yml) into your repository. The workflow installs RuleFerry directly from this GitHub repository and `--format github` emits native annotations.
 
 ## Agent Skill
 
-The repository includes an installable Skill at [`skills/agentrules`](skills/agentrules). It teaches an agent to audit first, review the diff, and synchronize without erasing platform-specific instructions.
+The repository includes an installable Skill at [`skills/ruleferry`](skills/ruleferry). It teaches an agent to audit first, review the diff, and synchronize without erasing platform-specific instructions.
 
 ## Development
 

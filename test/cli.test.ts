@@ -15,7 +15,7 @@ function execute(root: string, ...args: string[]) {
 }
 
 test("CLI completes init, diff, sync, and check end to end", () => {
-  const root = mkdtempSync(path.join(tmpdir(), "agentrules-cli-"));
+  const root = mkdtempSync(path.join(tmpdir(), "ruleferry-cli-"));
   try {
     writeFileSync(path.join(root, "AGENTS.md"), "# Rules\n\n- Always run tests.\n", "utf8");
 

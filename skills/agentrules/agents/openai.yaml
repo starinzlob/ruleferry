@@ -1,4 +1,0 @@
-interface:
-  display_name: "AgentRules Bridge"
-  short_description: "Check and synchronize coding-agent instruction files"
-  default_prompt: "Use $agentrules to audit and synchronize the agent rules in this repository."

@@ -14,13 +14,13 @@ interface Options {
 }
 
 function help(): string {
-  return `AgentRules Bridge
+  return `RuleFerry — safe rule sync for coding agents
 
 Usage:
-  agentrules init [--from agents|claude|cursor|copilot|gemini|opencode]
-  agentrules check [--format text|json|github] [--strict]
-  agentrules diff [--target <adapter>]
-  agentrules sync [--target <adapter>]
+  ruleferry init [--from agents|claude|cursor|copilot|gemini|opencode]
+  ruleferry check [--format text|json|github] [--strict]
+  ruleferry diff [--target <adapter>]
+  ruleferry sync [--target <adapter>]
 
 Options:
   --root <path>       Project directory (default: current directory)
@@ -97,7 +97,7 @@ export function run(argv = process.argv.slice(2)): number {
   if (options.command === "init") {
     const result = initializeProject(options.root, options.from);
     console.log(`✓ Initialized ${result.source}${result.importedFrom ? ` from ${result.importedFrom}` : ""}.`);
-    console.log("Run `agentrules diff` to preview generated files.");
+    console.log("Run `ruleferry diff` to preview generated files.");
     return 0;
   }
   if (options.command === "check") {
@@ -124,6 +124,6 @@ export function run(argv = process.argv.slice(2)): number {
 try {
   process.exitCode = run();
 } catch (error) {
-  console.error(`AgentRules error: ${error instanceof Error ? error.message : String(error)}`);
+  console.error(`RuleFerry error: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
 }
